@@ -23,7 +23,7 @@ return [
         'http://localhost:3000',
         'https://vst4re.vercel.app',
         'https://vst4rekh.vercel.app',
-        'https://vst4re.chamreunvira.me'
+        'https://est4re.chamreunvira.me'
     ],
 
     'allowed_origins_patterns' => [],

@@ -6,7 +6,7 @@ on:
       - main
   workflow_dispatch:
 
-jobs: 
+jobs:
   deploy:
     runs-on: ubuntu-latest
 
@@ -19,6 +19,26 @@ jobs:
           key: ${{ secrets.EC2_KEY }}
           port: ${{ secrets.EC2_PORT }}
           script: |
+            set -e
+
             cd /var/www/vstore-api
+
+            echo "Pulling latest code..."
             git pull --ff-only origin main
+
+            echo "Installing production dependencies..."
+            composer install --no-dev --optimize-autoloader --no-interaction
+
+            echo "Clearing old Laravel caches..."
             php artisan optimize:clear
+
+            echo "Running database migrations..."
+            php artisan migrate --force
+
+            echo "Caching Laravel configuration..."
+            php artisan optimize
+
+            echo "Restarting queue workers..."
+            php artisan queue:restart
+
+            echo "Deployment completed successfully!"

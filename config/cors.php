@@ -21,8 +21,9 @@ return [
 
     'allowed_origins' => [
         'http://localhost:3000',
-        'http://vst4re.vercel.app',
-        'http://vst4rekh.vercel.app'
+        'https://vst4re.vercel.app',
+        'https://vst4rekh.vercel.app',
+        'https://vst4re.chamreunvira.me'
     ],
 
     'allowed_origins_patterns' => [],

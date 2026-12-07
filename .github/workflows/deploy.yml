@@ -19,6 +19,6 @@ jobs:
           key: ${{ secrets.EC2_KEY }}
           port: ${{ secrets.EC2_PORT }}
           script: |
-            cd /var/www/estore/mini-ecommerce-laravel-api
+            cd /var/www/estore
             git pull --ff-only origin main
             php artisan optimize:clear

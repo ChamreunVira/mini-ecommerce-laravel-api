@@ -20,10 +20,10 @@ return [
     'allowed_methods' => ['*'],
 
     'allowed_origins' => [
-        'http://localhost:3000',
         'https://est4re.vercel.app',
+        'https://est4re.chamreunvira.me',
         'https://est4rekh.vercel.app',
-        'https://est4re.chamreunvira.me'
+        'http://localhost:3000',
     ],
 
     'allowed_origins_patterns' => [],
